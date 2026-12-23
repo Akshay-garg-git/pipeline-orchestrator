@@ -88,3 +88,33 @@ persistent attempt history or automatic retries.
 - Pipeline versioning.
 - Execution cancellation.
 - Distributed worker execution.
+
+Download Ollama
+https://ollama.com/download?utm_source=chatgpt.com
+
+Download python -
+https://www.python.org/downloads/windows/?utm_source=chatgpt.com
+
+Download the AI model
+ollama pull llama3.2
+
+Test Ollama directly
+ollama run llama3.2
+
+To Run the backend - 
+cd D:\Doc\pipeline-orchestrator\backend
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+
+To Run the Ollama - 
+ollama serve
+
+To run the frontend - 
+npm install
+npm start
+
+
+Download Git - 
+https://git-scm.com/install/windows?utm_source=chatgpt.com
