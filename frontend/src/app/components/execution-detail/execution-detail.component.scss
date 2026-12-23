@@ -1,0 +1,62 @@
+.execution-page {
+  padding: 30px;
+  background: #f5f7fb;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-card {
+  background: white;
+  padding: 22px;
+  border-radius: 10px;
+  margin: 18px 0;
+}
+
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.completed {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.running {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.failed {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.pending, .skipped {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.error {
+  color: #b91c1c;
+  background: #fef2f2;
+  padding: 12px;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

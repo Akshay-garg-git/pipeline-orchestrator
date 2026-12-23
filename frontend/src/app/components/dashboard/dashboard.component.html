@@ -1,0 +1,76 @@
+<div class="dashboard">
+
+  <header class="page-header">
+    <div>
+      <h1>AI Pipeline Orchestrator</h1>
+      <p>Manage and monitor your automated workflows</p>
+    </div>
+
+    <button (click)="createPipeline()">
+      + Create Pipeline
+    </button>
+  </header>
+
+  <p *ngIf="message" class="error">{{ message }}</p>
+
+  <section class="stats">
+    <div class="stat-card">
+      <span>Total Pipelines</span>
+      <h2>{{ pipelines.length }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <span>Total Executions</span>
+      <h2>{{ executions.length }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <span>Running</span>
+      <h2>
+        {{ executions.filter(e => e.status === 'running').length }}
+      </h2>
+    </div>
+
+    <div class="stat-card">
+      <span>Failed</span>
+      <h2>
+        {{ executions.filter(e => e.status === 'failed').length }}
+      </h2>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>My Pipelines</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Tasks</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let pipeline of pipelines">
+          <td>{{ pipeline.name }}</td>
+          <td>{{ pipeline.description }}</td>
+          <td>{{ pipeline.task_count }}</td>
+
+          <td>
+            <button
+              (click)="runPipeline(pipeline.id)">
+              Run Pipeline
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p *ngIf="!pipelines.length">
+      No pipelines created yet.
+    </p>
+  </section>
+
+</div>

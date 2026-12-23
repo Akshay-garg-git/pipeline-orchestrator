@@ -1,0 +1,117 @@
+<div class="builder">
+
+  <h1>Create Pipeline</h1>
+
+  <section class="ai-section">
+    <h2>Generate using AI</h2>
+
+    <textarea
+      [(ngModel)]="aiPrompt"
+      placeholder="Example: Fetch customer data and product data in parallel, merge them, and perform AI analysis."
+    ></textarea>
+
+    <button
+      [disabled]="loading"
+      (click)="generateWithAI()">
+      {{ loading ? 'Generating...' : 'Generate Pipeline' }}
+    </button>
+  </section>
+
+  <section class="form-section">
+
+    <h2>Pipeline Details</h2>
+
+    <label>Pipeline Name</label>
+
+    <input
+      [(ngModel)]="name"
+      placeholder="Enter pipeline name"
+    />
+
+    <label>Description</label>
+
+    <textarea
+      [(ngModel)]="description"
+    ></textarea>
+
+  </section>
+
+  <section class="task-section">
+
+    <div class="task-header">
+      <h2>Tasks</h2>
+
+      <button (click)="addTask()">
+        + Add Task
+      </button>
+    </div>
+
+    <div
+      class="task-card"
+      *ngFor="let task of tasks; let i = index">
+
+      <h3>Task {{ i + 1 }}</h3>
+
+      <label>Task Name</label>
+
+      <input
+        [(ngModel)]="task.name"
+        placeholder="Unique task name"
+      />
+
+      <label>Task Type</label>
+
+      <select [(ngModel)]="task.task_type">
+        <option value="demo">Demo</option>
+        <option value="transform">Transform</option>
+        <option value="ai_analysis">AI Analysis</option>
+      </select>
+
+      <label>Delay (seconds)</label>
+
+      <input
+        type="number"
+        min="0"
+        max="300"
+        [(ngModel)]="task.config['delay']"
+      />
+
+      <label>Dependencies</label>
+
+      <div
+        *ngFor="let dependency of getDependencyOptions(task)"
+        class="dependency">
+
+        <input
+          type="checkbox"
+          [checked]="task.dependencies.includes(dependency)"
+          (change)="toggleDependency(
+            task,
+            dependency,
+            $any($event.target).checked
+          )"
+        />
+
+        {{ dependency }}
+
+      </div>
+
+      <button
+        class="remove"
+        (click)="removeTask(i)">
+        Remove Task
+      </button>
+
+    </div>
+
+  </section>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <button
+    [disabled]="loading"
+    (click)="savePipeline()">
+    Save Pipeline
+  </button>
+
+</div>

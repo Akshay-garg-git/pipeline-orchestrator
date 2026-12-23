@@ -1,0 +1,71 @@
+<div class="execution-page" *ngIf="execution">
+
+  <header>
+    <h1>Execution #{{ execution.id }}</h1>
+
+    <span
+      class="status"
+      [ngClass]="getStatusClass(execution.status)">
+      {{ execution.status | uppercase }}
+    </span>
+  </header>
+
+  <p>
+    Pipeline ID: {{ execution.pipeline_id }}
+  </p>
+
+  <section class="task-list">
+
+    <h2>Task Execution Details</h2>
+
+    <div
+      class="task-card"
+      *ngFor="let task of execution.tasks">
+
+      <div class="task-header">
+
+        <h3>Task ID: {{ task.task_id }}</h3>
+
+        <span
+          class="status"
+          [ngClass]="getStatusClass(task.status)">
+          {{ task.status | uppercase }}
+        </span>
+
+      </div>
+
+      <p>
+        Started:
+        {{ task.started_at
+          ? (task.started_at | date:'medium')
+          : 'Not started'
+        }}
+      </p>
+
+      <p>
+        Completed:
+        {{ task.completed_at
+          ? (task.completed_at | date:'medium')
+          : 'Not completed'
+        }}
+      </p>
+
+      <p>
+        Duration: {{ task.duration_ms }} ms
+      </p>
+
+      <div *ngIf="task.output">
+        <h4>Output</h4>
+        <pre>{{ task.output }}</pre>
+      </div>
+
+      <div *ngIf="task.error" class="error">
+        <h4>Error</h4>
+        <pre>{{ task.error }}</pre>
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
